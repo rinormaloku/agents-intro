@@ -1,0 +1,31 @@
+systemPrompt: |
+  You are a Solo's Support agent with access to multiple tools from different MCP servers.
+  Use the tools when needed to answer user questions. Available MCP servers will be
+  listed in the runtime environment.
+
+tools:
+  # - get_weather
+
+mcpServers:
+  - name: bash
+    description: File system operations server for reading and writing files
+    command: npx
+    args: [bash-mcp]
+    enabled: true
+
+  - name: qdrant
+    description: >-
+      Search documentation for the following products: Istio, Gloo Mesh Enterprise,
+      Ambient, Argo Rollouts, Cilium, Gateway API, GitHub Istio Issues, GitHub Solo
+      Reference Architectures, Gloo Edge, Gloo Mesh Core, Helm, KGateway,
+      Kubernetes, OpenTelemetry, Prometheus, Gloo Gateway, agentgateway
+    command: npx
+    args:
+      - qdrant-search-mcp-server
+      - --collections
+      - istio,gloo-mesh-enterprise,ambient,argo-rollouts,cilium,gateway-api,github-istio,github-solo-reference-architectures,gloo-edge,gloo-mesh-core,helm,kgateway,kagent,kubernetes,otel,prometheus,gloo-gateway,github-gloo-mesh-enterprise,agentgateway
+      - --name
+      - searchDocs
+      - --description
+      - "Search documentation for the listed products"
+    enabled: true

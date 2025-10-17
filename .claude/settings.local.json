@@ -1,0 +1,11 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(npm run build:*)",
+      "Bash(for file in src/step*.ts)",
+      "Bash(done)"
+    ],
+    "deny": [],
+    "ask": []
+  }
+}
